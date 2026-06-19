@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobyto — Pedís el trabajo, no la incertidumbre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEBE2;
+    --card:#FFFFFF;
+    --ink:#181715;
+    --muted:#6B6658;
+    --ochre:#D99A2B;
+    --stamp:#C8442A;
+    --line:#D8D2C2;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--stamp);outline-offset:3px;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- header ---------- */
+  header{padding:28px 0 0;}
+  .brand{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Archivo Black',sans-serif;
+    font-size:22px;
+  }
+  .logo span{color:var(--stamp);}
+  .badge{
+    font-size:11px;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:6px 10px;
+    border-radius:3px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 56px;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size:12px;
+    color:var(--stamp);
+    margin-bottom:18px;
+    font-weight:700;
+  }
+  h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.05;
+    margin:0 0 20px;
+  }
+  .lead{
+    font-size:18px;
+    color:var(--muted);
+    max-width:46ch;
+    margin:0 0 28px;
+  }
+  .roles{display:flex;gap:10px;flex-wrap:wrap;}
+  .roles span{
+    font-size:13px;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:3px;
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .roles span:nth-child(2){background:var(--ochre);color:var(--ink);}
+
+  /* ---------- ticket (signature element) ---------- */
+  .ticket{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px 22px 26px;
+    position:relative;
+    box-shadow:0 12px 28px -16px rgba(24,23,21,.35);
+  }
+  .ticket::before{
+    content:"";
+    position:absolute;
+    left:-9px;top:50%;
+    width:18px;height:18px;
+    background:var(--paper);
+    border-radius:50%;
+    transform:translateY(-50%);
+    border:1px solid var(--line);
+  }
+  .ticket::after{
+    content:"";
+    position:absolute;
+    right:-9px;top:50%;
+    width:18px;height:18px;
+    background:var(--paper);
+    border-radius:50%;
+    transform:translateY(-50%);
+    border:1px solid var(--line);
+  }
+  .ticket-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:12px;margin-bottom:14px;
+  }
+  .ticket-id{font-size:13px;color:var(--muted);}
+  .ticket-title{font-family:'Archivo Black',sans-serif;font-size:15px;}
+  .ticket-row{
+    display:flex;justify-content:space-between;
+    font-size:14px;padding:7px 0;
+    border-bottom:1px solid var(--paper);
+  }
+  .ticket-row .k{color:var(--muted);font-size:11px;letter-spacing:.05em;}
+  .ticket-row .v{font-weight:600;text-align:right;}
+  .stamp{
+    position:absolute;
+    right:22px;bottom:18px;
+    border:2.5px solid var(--stamp);
+    color:var(--stamp);
+    border-radius:50%;
+    width:84px;height:84px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+    font-size:11px;
+    font-weight:700;
+    transform:rotate(-14deg);
+    opacity:.85;
+  }
+
+  /* ---------- proceso ---------- */
+  .section{padding:56px 0;}
+  .section h2{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(24px,3vw,32px);
+    margin:0 0 8px;
+  }
+  .section .sub{color:var(--muted);margin:0 0 36px;max-width:54ch;}
+
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+  .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px 18px;
+  }
+  .step .num{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    color:var(--ochre);
+    font-size:13px;
+    margin-bottom:10px;
+    display:block;
+  }
+  .step h3{font-size:15px;margin:0 0 8px;}
+  .step p{font-size:13.5px;color:var(--muted);margin:0;}
+
+  /* ---------- dos columnas ---------- */
+  .cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .col{
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:28px;
+    background:var(--card);
+  }
+  .col.pro{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .col .tag{
+    font-size:11px;
+    margin-bottom:10px;
+    color:var(--stamp);
+    font-weight:700;
+  }
+  .col.pro .tag{color:var(--ochre);}
+  .col h3{
+    font-family:'Archivo Black',sans-serif;
+    font-size:20px;
+    margin:0 0 16px;
+  }
+  .col ul{margin:0;padding:0;list-style:none;}
+  .col li{
+    font-size:14px;
+    padding:9px 0;
+    border-top:1px solid var(--paper);
+  }
+  .col.pro li{border-top:1px solid #333230;color:#E8E4DA;}
+  .col li:first-child{border-top:none;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 0 40px;
+    margin-top:24px;
+  }
+  .foot-row{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;
+    font-size:13px;color:var(--muted);
+  }
+  .foot-row a{text-decoration:underline;}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-top:40px;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .cols{grid-template-columns:1fr;}
+  }
+  @media (max-width:480px){
+    .steps{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .ticket{transition:transform .25s ease;}
+    .ticket:hover{transform:translateY(-3px);}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">
+    <div class="logo">JOB<span>Y</span>TO</div>
+    <div class="badge mono">Argentina</div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow mono">Jobyto — servicios a domicilio</div>
+    <h1>Un trabajo bien hecho,<br>de punta a punta.</h1>
+    <p class="lead">Conectamos a quienes necesitan una mano con profesionales de confianza. El pago queda asegurado hasta que el trabajo está terminado.</p>
+    <div class="roles">
+      <span>Para quien necesita un servicio</span>
+      <span>Para profesionales</span>
+    </div>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-head">
+      <span class="ticket-title">Ficha de trabajo</span>
+      <span class="ticket-id mono">N° 0428</span>
+    </div>
+    <div class="ticket-row">
+      <span class="k mono">Cliente</span>
+      <span class="v">Marina R.</span>
+    </div>
+    <div class="ticket-row">
+      <span class="k mono">Profesional</span>
+      <span class="v">Diego G. — Pintura</span>
+    </div>
+    <div class="ticket-row">
+      <span class="k mono">Total acordado</span>
+      <span class="v">$45.000</span>
+    </div>
+    <div class="ticket-row" style="border-bottom:none;">
+      <span class="k mono">Estado</span>
+      <span class="v">&nbsp;</span>
+    </div>
+    <div class="stamp mono">En<br>curso</div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <h2>Cómo funciona</h2>
+  <p class="sub">Cada pedido sigue el mismo recorrido, de punta a punta, hasta quedar resuelto.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="num mono">01</span>
+      <h3>Pedido</h3>
+      <p>Contás qué necesitás y subís fotos del trabajo.</p>
+    </div>
+    <div class="step">
+      <span class="num mono">02</span>
+      <h3>Presupuesto</h3>
+      <p>Profesionales de la zona te mandan su precio.</p>
+    </div>
+    <div class="step">
+      <span class="num mono">03</span>
+      <h3>Trabajo en curso</h3>
+      <p>Elegís uno, el pago queda retenido y arranca el trabajo.</p>
+    </div>
+    <div class="step">
+      <span class="num mono">04</span>
+      <h3>Listo</h3>
+      <p>Confirmás que quedó bien y el profesional cobra.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="cols">
+    <div class="col">
+      <div class="tag mono">Cliente</div>
+      <h3>Pedís el trabajo, no la incertidumbre.</h3>
+      <ul>
+        <li>Profesionales con calificación y credenciales visibles antes de elegir.</li>
+        <li>Tu pago queda protegido hasta que el trabajo esté terminado.</li>
+        <li>Todo el seguimiento por chat, sin vueltas ni llamados perdidos.</li>
+      </ul>
+    </div>
+    <div class="col pro">
+      <div class="tag mono">Profesional</div>
+      <h3>Tu trabajo, tu precio.</h3>
+      <ul>
+        <li>Elegís los pedidos de tu rubro y mandás tu propio presupuesto.</li>
+        <li>Cobrás asegurado apenas el cliente da el trabajo por terminado.</li>
+        <li>Construís tu reputación con cada calificación.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot-row">
+    <span>© 2026 Jobyto — en desarrollo en Argentina.</span>
+    <a href="mailto:contacto@jobyto.app" class="mono">contacto@jobyto.app</a>
+  </div>
+</footer>
+
+</body>
+</html>
